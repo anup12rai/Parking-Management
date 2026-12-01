@@ -57,7 +57,6 @@ CREATE TABLE parking_records (
     INDEX idx_record_entry (entry_time)
 );
 
--- 5. Parking prices
 CREATE TABLE pricing (
     id INT AUTO_INCREMENT PRIMARY KEY,
     vehicle_type ENUM(
@@ -66,7 +65,6 @@ CREATE TABLE pricing (
     hourly_rate DECIMAL(10,2) NOT NULL
 );
 
--- 6. Payment records
 CREATE TABLE payments (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
     record_id BIGINT NOT NULL,
@@ -83,7 +81,7 @@ CREATE TABLE payments (
     FOREIGN KEY (record_id) REFERENCES parking_records(id)
 );
 
--- Default hourly parking rates (NPR)
+
 INSERT IGNORE INTO pricing (vehicle_type, hourly_rate)
 VALUES
 ('bike', 20.00),
