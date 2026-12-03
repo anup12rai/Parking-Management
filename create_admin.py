@@ -66,11 +66,11 @@ def create_admin():
         db.commit()
 
         print("\nAdmin account created successfully!")
-        print("------------------------------------")
+        print("--------------------------------")
         print(f"Name:  {name}")
         print(f"Email: {email}")
         print("Role:  Admin")
-        print("------------------------------------")
+        print("---------------------------------")
         print("You can now log in to ParkSmart.")
 
     except Exception as error:
